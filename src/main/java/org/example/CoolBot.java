@@ -43,7 +43,7 @@ public class CoolBot extends TelegramLongPollingBot {
 
     @Override
     public String getBotToken() {
-        return "6510623166:AAEo6mzDGa0eyYJI2fE0iYkCs73z12FVK1w";
+        return System.getenv("BOT_TOKEN");
     }
 
     @Override
@@ -62,11 +62,7 @@ public class CoolBot extends TelegramLongPollingBot {
             System.out.println("enter else");
             if (update.hasCallbackQuery()){
                 System.out.println("enter has call back query");
-                if(update.getCallbackQuery().getData().equals(GOOGLE_SEARCH)){
-                    System.out.println(GOOGLE_SEARCH);
-                    user.setUserPress(UserPress.GOOGLE_SEARCH);
-                    message.setText("enter word for search");
-                } else if (update.getCallbackQuery().getData().equals(RIVER)) {
+                if (update.getCallbackQuery().getData().equals(RIVER)) {
                     System.out.println(RIVER);
                     user.setUserPress(UserPress.RIVER);
                     message.setReplyMarkup(riverMenu());
@@ -223,8 +219,6 @@ public class CoolBot extends TelegramLongPollingBot {
 
 
     private InlineKeyboardMarkup mainMenu(){
-        InlineKeyboardButton googleSearchButton = new InlineKeyboardButton(GOOGLE_SEARCH);
-        googleSearchButton.setCallbackData(GOOGLE_SEARCH);
         InlineKeyboardButton riverButton = new InlineKeyboardButton(RIVER);
         riverButton.setCallbackData(RIVER);
         InlineKeyboardButton pokemonButton = new InlineKeyboardButton(POKEMON);
@@ -233,7 +227,7 @@ public class CoolBot extends TelegramLongPollingBot {
         photoButton.setCallbackData(PHOTO);
         InlineKeyboardButton jokeButton = new InlineKeyboardButton(JOKE);
         jokeButton.setCallbackData(JOKE);
-        List<InlineKeyboardButton> firstRow = Arrays.asList(googleSearchButton,
+        List<InlineKeyboardButton> firstRow = Arrays.asList(
                 riverButton,
                 photoButton);
         List<InlineKeyboardButton> secondRow = Arrays.asList(pokemonButton,

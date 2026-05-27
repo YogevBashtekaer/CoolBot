@@ -7,5 +7,6 @@ public enum PhotoOptions {
     SHUFFLE_COLORS,
     OPPOSITE_COLORS,
     DRAW_EDGES,
-    MIRROR;
+    MIRROR,
+    TOONIFY;
 }
